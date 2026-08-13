@@ -277,9 +277,15 @@ class _RegisterPageState extends State<RegisterPage>
         onPressed: () {
           if (_formKey.currentState!.validate()) {
             // Handle registration logic here
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(const SnackBar(content: Text('Processing Data')));
+            final messenger = ScaffoldMessenger.of(context);
+            messenger.clearSnackBars();
+            messenger.showSnackBar(
+              const SnackBar(
+                content: Text('Processing Data'),
+                behavior: SnackBarBehavior.floating,
+                duration: Duration(seconds: 2),
+              ),
+            );
           }
         },
         style: ElevatedButton.styleFrom(
