@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import '../providers/cart_provider.dart';
+import '../models/product.dart';
+import '../pages/product_detail_page.dart';
 
 class ItemsWidget extends StatefulWidget {
   const ItemsWidget({super.key});
@@ -11,85 +13,110 @@ class ItemsWidget extends StatefulWidget {
 }
 
 class _ItemsWidgetState extends State<ItemsWidget> {
-  final List<Map<String, dynamic>> products = [
-    {
-      'name': 'Nike Air Max',
-      'description': 'Running shoes with Air cushioning',
-      'price': '\$129.99',
-      'discount': '20%',
-      'image':
+  final List<Product> products = [
+    Product(
+      id: 'p1',
+      name: 'Nike Air Max',
+      description: 'Running shoes with Air cushioning',
+      details:
+          'Nike Air Max menawarkan bantalan responsif, desain modern, dan dukungan yang nyaman untuk lari harian dan gaya kasual.',
+      price: 129.99,
+      discount: '20%',
+      image:
           'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80',
-      'rating': 4.5,
-      'isFavorite': false,
-    },
-    {
-      'name': 'Adidas Ultraboost',
-      'description': 'Responsive running shoes',
-      'price': '\$179.99',
-      'discount': '15%',
-      'image':
+      rating: 4.5,
+      isFavorite: false,
+      brand: 'Nike',
+      category: 'Olahraga',
+      stock: 12,
+      sizes: ['38', '39', '40', '41', '42'],
+    ),
+    Product(
+      id: 'p2',
+      name: 'Adidas Ultraboost',
+      description: 'Responsive running shoes',
+      details:
+          'Ultraboost hadir dengan teknologi energi kembali yang lembut dan dukungan stabil untuk aktivitas olahraga dan sehari-hari.',
+      price: 179.99,
+      discount: '15%',
+      image:
           'https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80',
-      'rating': 4.7,
-      'isFavorite': true,
-    },
-    {
-      'name': 'Puma RS-X',
-      'description': 'Retro running sneakers',
-      'price': '\$109.99',
-      'discount': '10%',
-      'image':
+      rating: 4.7,
+      isFavorite: true,
+      brand: 'Adidas',
+      category: 'Olahraga',
+      stock: 8,
+      sizes: ['39', '40', '41', '42', '43'],
+    ),
+    Product(
+      id: 'p3',
+      name: 'Puma RS-X',
+      description: 'Retro running sneakers',
+      details:
+          'Desain retro dengan bantalan empuk dan tampilan gaya yang cocok untuk outfit kasual dan santai.',
+      price: 109.99,
+      discount: '10%',
+      image:
           'https://images.unsplash.com/photo-1595341888016-a392ef81b7de?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80',
-      'rating': 4.3,
-      'isFavorite': false,
-    },
-    {
-      'name': 'Nike React',
-      'description': 'Lightweight running shoes',
-      'price': '\$149.99',
-      'discount': '25%',
-      'image':
+      rating: 4.3,
+      isFavorite: false,
+      brand: 'Puma',
+      category: 'Fashion',
+      stock: 16,
+      sizes: ['38', '39', '40', '41', '42'],
+    ),
+    Product(
+      id: 'p4',
+      name: 'Nike React',
+      description: 'Lightweight running shoes',
+      details:
+          'Nike React ringan, lentur, dan ideal untuk latihan harian dengan kenyamanan maksimal di setiap langkah.',
+      price: 149.99,
+      discount: '25%',
+      image:
           'https://images.unsplash.com/photo-1605408499393-79165b7e0e0f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80',
-      'rating': 4.8,
-      'isFavorite': true,
-    },
+      rating: 4.8,
+      isFavorite: true,
+      brand: 'Nike',
+      category: 'Olahraga',
+      stock: 10,
+      sizes: ['40', '41', '42', '43', '44'],
+    ),
   ];
 
   // Toggle favorite status
   void _toggleFavorite(int index) {
     setState(() {
-      products[index]['isFavorite'] = !products[index]['isFavorite'];
+      products[index].isFavorite = !products[index].isFavorite;
     });
   }
 
   // Add to cart function
-  void _addToCart(BuildContext context, Map<String, dynamic> product) {
+  void _addToCart(BuildContext context, Product product) {
     final cartProvider = Provider.of<CartProvider>(context, listen: false);
 
-    // Show a snackbar when item is added to cart
-    ScaffoldMessenger.of(context).showSnackBar(
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.clearSnackBars();
+    messenger.showSnackBar(
       SnackBar(
-        content: Text('${product['name']} added to cart'),
+        content: Text('${product.name} berhasil ditambahkan ke keranjang'),
         duration: const Duration(seconds: 2),
+        behavior: SnackBarBehavior.floating,
         action: SnackBarAction(
-          label: 'UNDO',
+          label: 'BATALKAN',
           textColor: Colors.white,
           onPressed: () {
-            // Remove the last added item if user undoes
-            cartProvider.removeItem(product['name']);
+            cartProvider.removeItem(product.id);
           },
         ),
       ),
     );
 
-    // Add item to cart
-    final priceString = product['price'].replaceAll(RegExp(r'[^\d.]'), '');
-    final price = double.tryParse(priceString) ?? 0.0;
-
     cartProvider.addItem(
-      product['name'], // productId
-      product['name'], // title
-      price, // price
-      product['image'], // imageUrl
+      product.id,
+      product.name,
+      product.price,
+      product.image,
     );
   }
 
@@ -139,7 +166,7 @@ class _ItemsWidgetState extends State<ItemsWidget> {
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Text(
-                            product['discount'],
+                            product.discount,
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 12,
@@ -156,10 +183,10 @@ class _ItemsWidgetState extends State<ItemsWidget> {
                             }
                           },
                           icon: Icon(
-                            product['isFavorite']
+                            product.isFavorite
                                 ? Icons.favorite
                                 : Icons.favorite_border,
-                            color: product['isFavorite']
+                            color: product.isFavorite
                                 ? Colors.red
                                 : const Color(0xFF4C53A5),
                           ),
@@ -169,7 +196,17 @@ class _ItemsWidgetState extends State<ItemsWidget> {
 
                     // Product Image
                     InkWell(
-                      onTap: () {},
+                      onTap: () {
+                        Navigator.of(context)
+                            .push(
+                          MaterialPageRoute(
+                            builder: (context) => ProductDetailPage(product: product),
+                          ),
+                        )
+                            .then((_) {
+                          setState(() {});
+                        });
+                      },
                       child: Container(
                         margin: const EdgeInsets.symmetric(vertical: 8),
                         height: 120,
@@ -181,7 +218,7 @@ class _ItemsWidgetState extends State<ItemsWidget> {
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(10),
                           child: CachedNetworkImage(
-                            imageUrl: product['image'],
+                            imageUrl: product.image,
                             fit: BoxFit.cover,
                             width: double.infinity,
                             height: 120,
@@ -209,7 +246,7 @@ class _ItemsWidgetState extends State<ItemsWidget> {
 
                     // Product Name
                     Text(
-                      product['name'],
+                      product.name,
                       style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
@@ -219,7 +256,7 @@ class _ItemsWidgetState extends State<ItemsWidget> {
 
                     // Product Description
                     Text(
-                      product['description'],
+                      product.description,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
@@ -236,7 +273,7 @@ class _ItemsWidgetState extends State<ItemsWidget> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          product['price'],
+                          'Rp${product.price.toStringAsFixed(0).replaceAllMapped(RegExp(r"(\d{1,3})(?=(\d{3})+(?!\d))"), (match) => '${match[1]}.')}',
                           style: const TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,

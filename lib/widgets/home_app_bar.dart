@@ -55,7 +55,7 @@ class HomeAppBar extends StatelessWidget {
               ),
               SizedBox(height: 2),
               Text(
-                'Iqbal Store',
+                'Ngix Store',
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 20,
