@@ -236,8 +236,14 @@ class CartPage extends StatelessWidget {
                 onPressed: () {
                   // Handle checkout
                   if (cartProvider.items.isEmpty) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Your cart is empty!')),
+                    final messenger = ScaffoldMessenger.of(context);
+                    messenger.clearSnackBars();
+                    messenger.showSnackBar(
+                      const SnackBar(
+                        content: Text('Your cart is empty!'),
+                        behavior: SnackBarBehavior.floating,
+                        duration: Duration(seconds: 2),
+                      ),
                     );
                     return;
                   }

@@ -235,6 +235,8 @@ class CartItemCard extends StatelessWidget {
       ),
       backgroundColor: const Color(0xFF4C53A5),
     );
-    ScaffoldMessenger.of(context).showSnackBar(snackBar);
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.clearSnackBars();
+    messenger.showSnackBar(snackBar);
   }
 }

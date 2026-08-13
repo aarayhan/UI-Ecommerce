@@ -38,8 +38,14 @@ class CartAppBar extends StatelessWidget {
               // Handle menu item selection
               if (value == 'clear') {
                 // Clear cart functionality would go here
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Clear cart functionality would go here')),
+                final messenger = ScaffoldMessenger.of(context);
+                messenger.clearSnackBars();
+                messenger.showSnackBar(
+                  const SnackBar(
+                    content: Text('Clear cart functionality would go here'),
+                    behavior: SnackBarBehavior.floating,
+                    duration: Duration(seconds: 2),
+                  ),
                 );
               }
             },
