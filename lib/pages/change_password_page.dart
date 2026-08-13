@@ -179,10 +179,14 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
   void _submitForm() {
     if (_formKey.currentState?.validate() ?? false) {
       // TODO: Implement password change logic
-      ScaffoldMessenger.of(context).showSnackBar(
+      final messenger = ScaffoldMessenger.of(context);
+      messenger.clearSnackBars();
+      messenger.showSnackBar(
         const SnackBar(
           content: Text('Password changed successfully!'),
           backgroundColor: Colors.green,
+          behavior: SnackBarBehavior.floating,
+          duration: Duration(seconds: 2),
         ),
       );
       Navigator.of(context).pop();

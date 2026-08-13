@@ -8,8 +8,8 @@ class AccountPage extends StatelessWidget {
 
   // Dummy user data
   static const Map<String, String> _dummyUser = {
-    'name': 'Iqbal Store',
-    'email': 'iqbal.store@example.com',
+    'name': 'Ngix Store',
+    'email': 'ngix.store@example.com',
     'phone': '+62 123 4567 890',
     'address': 'Jl. Contoh No. 123, Kota Anda',
     'joinDate': 'Member since 2024',
@@ -208,7 +208,7 @@ class AccountPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'Iqbal Store',
+                  'Ngix Store',
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 24,
@@ -493,6 +493,7 @@ class AccountPage extends StatelessWidget {
 
               // Show success message
               final scaffoldMessenger = ScaffoldMessenger.of(context);
+              scaffoldMessenger.clearSnackBars();
               scaffoldMessenger.showSnackBar(
                 const SnackBar(
                   content: Text('Logout Successful'),
