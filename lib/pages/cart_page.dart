@@ -3,14 +3,53 @@ import 'package:provider/provider.dart';
 import '../widgets/cart_item_samples.dart';
 import '../providers/cart_provider.dart';
 
-class CartPage extends StatelessWidget {
+String _formatRupiah(double amount) {
+  return 'Rp${amount.toStringAsFixed(0).replaceAllMapped(RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (match) => '${match[1]}.')}';
+}
+
+class CartPage extends StatefulWidget {
   const CartPage({super.key});
+
+  @override
+  State<CartPage> createState() => _CartPageState();
+}
+
+class _CartPageState extends State<CartPage> {
+  final _voucherController = TextEditingController();
+
+  @override
+  void dispose() {
+    _voucherController.dispose();
+    super.dispose();
+  }
+
+  void _applyVoucher(CartProvider cartProvider) {
+    final code = _voucherController.text;
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.clearSnackBars();
+    if (code.trim().isEmpty) return;
+
+    final applied = cartProvider.applyVoucher(code);
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          applied ? 'Voucher berhasil diterapkan!' : 'Kode voucher tidak valid',
+        ),
+        behavior: SnackBarBehavior.floating,
+        duration: const Duration(seconds: 2),
+      ),
+    );
+    if (applied) _voucherController.clear();
+  }
 
   @override
   Widget build(BuildContext context) {
     final cartProvider = Provider.of<CartProvider>(context);
     final totalAmount = cartProvider.totalAmount;
     final itemCount = cartProvider.itemCount;
+    final discountAmount = cartProvider.discountAmount;
+    const shippingCost = 10000.0;
+    final grandTotal = totalAmount - discountAmount + shippingCost;
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8F9FA),
@@ -120,19 +159,21 @@ class CartPage extends StatelessWidget {
                           color: Colors.grey[600],
                         ),
                         const SizedBox(width: 8),
-                        const Expanded(
+                        Expanded(
                           child: TextField(
-                            decoration: InputDecoration(
+                            controller: _voucherController,
+                            decoration: const InputDecoration(
                               hintText: 'Masukkan kode voucher',
                               border: InputBorder.none,
                               isDense: true,
                               contentPadding: EdgeInsets.zero,
                             ),
-                            style: TextStyle(fontSize: 14),
+                            style: const TextStyle(fontSize: 14),
+                            onSubmitted: (_) => _applyVoucher(cartProvider),
                           ),
                         ),
                         TextButton(
-                          onPressed: () {},
+                          onPressed: () => _applyVoucher(cartProvider),
                           style: TextButton.styleFrom(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 12,
@@ -169,7 +210,7 @@ class CartPage extends StatelessWidget {
                         style: TextStyle(fontSize: 14, color: Colors.grey[600]),
                       ),
                       Text(
-                        'Rp${totalAmount.toStringAsFixed(0).replaceAllMapped(RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (match) => '${match[1]}.')}',
+                        _formatRupiah(totalAmount),
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
@@ -177,6 +218,29 @@ class CartPage extends StatelessWidget {
                       ),
                     ],
                   ),
+                  if (discountAmount > 0) ...[
+                    const SizedBox(height: 8),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Diskon (${cartProvider.voucherCode})',
+                          style: const TextStyle(
+                            fontSize: 14,
+                            color: Colors.green,
+                          ),
+                        ),
+                        Text(
+                          '-${_formatRupiah(discountAmount)}',
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.green,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                   const SizedBox(height: 8),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -186,7 +250,7 @@ class CartPage extends StatelessWidget {
                         style: TextStyle(fontSize: 14, color: Colors.grey[600]),
                       ),
                       Text(
-                        'Rp10.000',
+                        _formatRupiah(shippingCost),
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
@@ -207,7 +271,7 @@ class CartPage extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        'Rp${(totalAmount + 10000).toStringAsFixed(0).replaceAllMapped(RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (match) => '${match[1]}.')}',
+                        _formatRupiah(grandTotal),
                         style: const TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
