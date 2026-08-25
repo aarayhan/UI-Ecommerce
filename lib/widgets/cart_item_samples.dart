@@ -3,29 +3,95 @@ import 'package:provider/provider.dart';
 import '../providers/cart_provider.dart';
 import 'cart_item_card.dart';
 
-class CartItemSamples extends StatelessWidget {
+class CartItemSamples extends StatefulWidget {
   const CartItemSamples({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final cart = Provider.of<CartProvider>(context);
-    final cartItems = cart.items.values.toList();
+  State<CartItemSamples> createState() => _CartItemSamplesState();
+}
 
-    if (cartItems.isEmpty) {
-      return _buildEmptyCart(context);
+class _CartItemSamplesState extends State<CartItemSamples> {
+  final _listKey = GlobalKey<AnimatedListState>();
+  late CartProvider _cart;
+  List<CartItem> _items = [];
+  bool _initialized = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_initialized) {
+      _cart = Provider.of<CartProvider>(context, listen: false);
+      _items = _cart.items.values.toList();
+      _cart.addListener(_onCartChanged);
+      _initialized = true;
+    }
+  }
+
+  @override
+  void dispose() {
+    _cart.removeListener(_onCartChanged);
+    super.dispose();
+  }
+
+  void _onCartChanged() {
+    final newItems = _cart.items.values.toList();
+
+    for (int i = _items.length - 1; i >= 0; i--) {
+      final stillExists =
+          newItems.any((e) => e.productId == _items[i].productId);
+      if (!stillExists) {
+        final removed = _items.removeAt(i);
+        _listKey.currentState?.removeItem(
+          i,
+          (ctx, animation) => _buildAnimatedItem(removed, animation),
+          duration: const Duration(milliseconds: 300),
+        );
+      }
     }
 
-    return ListView.builder(
-      itemCount: cartItems.length,
-      itemBuilder: (ctx, index) {
-        final item = cartItems[index];
-        return CartItemCard(
+    for (final item in newItems) {
+      final idx = _items.indexWhere((e) => e.productId == item.productId);
+      if (idx == -1) {
+        _items.add(item);
+        _listKey.currentState?.insertItem(
+          _items.length - 1,
+          duration: const Duration(milliseconds: 300),
+        );
+      } else {
+        _items[idx] = item;
+      }
+    }
+
+    setState(() {});
+  }
+
+  Widget _buildAnimatedItem(CartItem item, Animation<double> animation) {
+    return SizeTransition(
+      sizeFactor: animation,
+      child: FadeTransition(
+        opacity: animation,
+        child: CartItemCard(
           productId: item.productId,
           title: item.title,
           price: item.price,
           imageUrl: item.imageUrl,
           quantity: item.quantity,
-        );
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_items.isEmpty) {
+      return _buildEmptyCart(context);
+    }
+
+    return AnimatedList(
+      key: _listKey,
+      initialItemCount: _items.length,
+      itemBuilder: (ctx, index, animation) {
+        return _buildAnimatedItem(_items[index], animation);
       },
     );
   }
