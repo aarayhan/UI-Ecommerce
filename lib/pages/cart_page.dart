@@ -247,8 +247,7 @@ class CartPage extends StatelessWidget {
                     );
                     return;
                   }
-                  // Navigate to checkout page
-                  Navigator.pushNamed(context, '/checkout');
+                  _confirmCheckout(context, cartProvider);
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF4C53A5),
@@ -277,6 +276,44 @@ class CartPage extends StatelessWidget {
             ),
           ],
         ],
+      ),
+    );
+  }
+
+  Future<void> _confirmCheckout(
+    BuildContext context,
+    CartProvider cartProvider,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Konfirmasi Pesanan'),
+        content: Text(
+          'Pesanan sebanyak ${cartProvider.itemCount} barang akan diproses. Lanjutkan?',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('BATAL'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('PESAN'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed != true || !context.mounted) return;
+
+    cartProvider.clearCart();
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.clearSnackBars();
+    messenger.showSnackBar(
+      const SnackBar(
+        content: Text('Pesanan berhasil dibuat!'),
+        behavior: SnackBarBehavior.floating,
+        duration: Duration(seconds: 2),
       ),
     );
   }
