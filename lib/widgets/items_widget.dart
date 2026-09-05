@@ -82,6 +82,142 @@ class _ItemsWidgetState extends State<ItemsWidget> {
       stock: 10,
       sizes: ['40', '41', '42', '43', '44'],
     ),
+    Product(
+      id: 'p5',
+      name: 'Reebok Classic',
+      description: 'Timeless leather sneakers',
+      details:
+          'Reebok Classic menghadirkan gaya vintage dengan kulit premium dan kenyamanan sepanjang hari untuk aktivitas kasual.',
+      price: 99.99,
+      discount: '10%',
+      image:
+          'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+      rating: 4.4,
+      isFavorite: false,
+      brand: 'Reebok',
+      category: 'Olahraga',
+      stock: 14,
+      sizes: ['38', '39', '40', '41', '42'],
+    ),
+    Product(
+      id: 'p6',
+      name: 'Vans Old Skool',
+      description: 'Classic skate shoes',
+      details:
+          'Vans Old Skool dengan sol waffle ikonik, cocok untuk gaya kasual sehari-hari maupun aktivitas skate.',
+      price: 79.99,
+      discount: '15%',
+      image:
+          'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+      rating: 4.6,
+      isFavorite: false,
+      brand: 'Vans',
+      category: 'Fashion',
+      stock: 20,
+      sizes: ['38', '39', '40', '41', '42'],
+    ),
+    Product(
+      id: 'p7',
+      name: 'Smartphone Pro X',
+      description: 'Flagship smartphone, 256GB',
+      details:
+          'Layar AMOLED 6.5", chipset kelas atas, dan kamera triple lens untuk hasil foto tajam di segala kondisi.',
+      price: 899.0,
+      discount: '5%',
+      image:
+          'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+      rating: 4.6,
+      isFavorite: false,
+      brand: 'Nexo',
+      category: 'HP',
+      stock: 6,
+      sizes: ['128GB', '256GB'],
+    ),
+    Product(
+      id: 'p8',
+      name: 'Wireless Headphone',
+      description: 'Noise-cancelling over-ear',
+      details:
+          'Headphone nirkabel dengan peredam bising aktif dan baterai tahan hingga 30 jam pemakaian.',
+      price: 149.0,
+      discount: '20%',
+      image:
+          'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+      rating: 4.5,
+      isFavorite: false,
+      brand: 'SoundMax',
+      category: 'Teknologi',
+      stock: 18,
+      sizes: ['Standard'],
+    ),
+    Product(
+      id: 'p9',
+      name: 'Laptop Ultra 14"',
+      description: 'Slim laptop for work & study',
+      details:
+          'Laptop tipis dan ringan dengan performa cepat untuk produktivitas, cocok untuk kerja maupun kuliah.',
+      price: 1199.0,
+      discount: '8%',
+      image:
+          'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+      rating: 4.7,
+      isFavorite: true,
+      brand: 'Nexo',
+      category: 'Teknologi',
+      stock: 5,
+      sizes: ['8GB/256GB', '16GB/512GB'],
+    ),
+    Product(
+      id: 'p10',
+      name: 'Sofa Minimalis',
+      description: '2-seater fabric sofa',
+      details:
+          'Sofa minimalis dengan bahan kain lembut dan rangka kokoh, cocok untuk ruang tamu modern.',
+      price: 349.0,
+      discount: '12%',
+      image:
+          'https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+      rating: 4.3,
+      isFavorite: false,
+      brand: 'HomeCraft',
+      category: 'Perabotan',
+      stock: 4,
+      sizes: ['Standard'],
+    ),
+    Product(
+      id: 'p11',
+      name: 'Meja Kerja Kayu',
+      description: 'Wooden work desk',
+      details:
+          'Meja kerja berbahan kayu solid dengan desain simpel, cocok untuk ruang kerja atau belajar di rumah.',
+      price: 189.0,
+      discount: '10%',
+      image:
+          'https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+      rating: 4.4,
+      isFavorite: false,
+      brand: 'HomeCraft',
+      category: 'Perabotan',
+      stock: 9,
+      sizes: ['Standard'],
+    ),
+    Product(
+      id: 'p12',
+      name: 'Kopi Arabika Premium',
+      description: 'Roasted coffee beans, 250g',
+      details:
+          'Biji kopi arabika pilihan dengan proses roasting medium, cocok untuk manual brew maupun espresso.',
+      price: 12.99,
+      discount: '0%',
+      image:
+          'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+      rating: 4.9,
+      isFavorite: false,
+      brand: 'Kopi Nusantara',
+      category: 'Makanan',
+      stock: 30,
+      sizes: ['250g', '500g'],
+    ),
   ];
 
   // Toggle favorite status
