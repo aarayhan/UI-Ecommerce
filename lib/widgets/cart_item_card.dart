@@ -124,7 +124,7 @@ class CartItemCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Iqbal Store',
+                      'BlokShop',
                       style: TextStyle(
                         color: Colors.grey[600],
                         fontSize: 14,
