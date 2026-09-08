@@ -124,7 +124,7 @@ class CartItemCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Iqbal Store',
+                      'BlokShop',
                       style: TextStyle(
                         color: Colors.grey[600],
                         fontSize: 14,
@@ -162,9 +162,18 @@ class CartItemCard extends StatelessWidget {
                         Container(
                           width: 40,
                           alignment: Alignment.center,
-                          child: Text(
-                            '$quantity',
-                            style: const TextStyle(fontSize: 16),
+                          child: AnimatedSwitcher(
+                            duration: const Duration(milliseconds: 200),
+                            transitionBuilder: (child, animation) =>
+                                ScaleTransition(
+                              scale: animation,
+                              child: child,
+                            ),
+                            child: Text(
+                              '$quantity',
+                              key: ValueKey<int>(quantity),
+                              style: const TextStyle(fontSize: 16),
+                            ),
                           ),
                         ),
                         // Increase Quantity

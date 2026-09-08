@@ -8,8 +8,8 @@ class AccountPage extends StatelessWidget {
 
   // Dummy user data
   static const Map<String, String> _dummyUser = {
-    'name': 'Ngix Store',
-    'email': 'ngix.store@example.com',
+    'name': 'BlokShop',
+    'email': 'blokshop@example.com',
     'phone': '+62 123 4567 890',
     'address': 'Jl. Contoh No. 123, Kota Anda',
     'joinDate': 'Member since 2024',
@@ -208,7 +208,7 @@ class AccountPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'Ngix Store',
+                  'BlokShop',
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 24,

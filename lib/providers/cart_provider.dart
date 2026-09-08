@@ -5,6 +5,11 @@ typedef CartItem = models.CartItem;
 
 class CartProvider with ChangeNotifier {
   final Map<String, CartItem> _items = {};
+  String? _voucherCode;
+
+  static const Map<String, double> _voucherRates = {
+    'DISKON10': 0.10,
+  };
 
   Map<String, CartItem> get items {
     return {..._items};
@@ -20,6 +25,28 @@ class CartProvider with ChangeNotifier {
       total += cartItem.price * cartItem.quantity;
     });
     return total;
+  }
+
+  String? get voucherCode => _voucherCode;
+
+  double get discountRate =>
+      _voucherCode == null ? 0.0 : _voucherRates[_voucherCode]!;
+
+  double get discountAmount => totalAmount * discountRate;
+
+  bool applyVoucher(String code) {
+    final normalized = code.trim().toUpperCase();
+    if (!_voucherRates.containsKey(normalized)) {
+      return false;
+    }
+    _voucherCode = normalized;
+    notifyListeners();
+    return true;
+  }
+
+  void removeVoucher() {
+    _voucherCode = null;
+    notifyListeners();
   }
 
   void addItem(String productId, String title, double price, String imageUrl) {
@@ -76,6 +103,7 @@ class CartProvider with ChangeNotifier {
   
   void clearCart() {
     _items.clear();
+    _voucherCode = null;
     notifyListeners();
   }
 

@@ -34,7 +34,7 @@ class _ListChatPageState extends State<ListChatPage> {
       name: 'Toko Elektronik Maju',
       lastMessage: 'Barang sudah sampai ya pak',
       time: '10:30',
-      avatar: 'assets/images/avatar1.png',
+      avatar: 'assets/images/avatar1.jpg',
       isRead: false,
     ),
     Chat(
@@ -42,7 +42,7 @@ class _ListChatPageState extends State<ListChatPage> {
       name: 'Toko Fashion Online',
       lastMessage: 'Stok tersedia kak',
       time: 'Kemarin',
-      avatar: 'assets/images/avatar2.png',
+      avatar: 'assets/images/avatar2.jpg',
       isRead: true,
     ),
     Chat(
@@ -50,7 +50,7 @@ class _ListChatPageState extends State<ListChatPage> {
       name: 'Toko Buku Ilmiah',
       lastMessage: 'Buku sudah ready',
       time: 'Senin',
-      avatar: 'assets/images/avatar3.png',
+      avatar: 'assets/images/avatar3.jpg',
       isRead: true,
     ),
   ];
@@ -272,7 +272,7 @@ class _DetailChatPageState extends State<DetailChatPage> {
         title: Row(
           children: [
             const CircleAvatar(
-              backgroundImage: AssetImage('assets/images/avatar1.png'),
+              backgroundImage: AssetImage('assets/images/avatar1.jpg'),
               radius: 16,
             ),
             const SizedBox(width: 12),
@@ -388,7 +388,7 @@ class _DetailChatPageState extends State<DetailChatPage> {
           if (!isMe) ...[
             // Avatar for received messages
             const CircleAvatar(
-              backgroundImage: AssetImage('assets/images/avatar1.png'),
+              backgroundImage: AssetImage('assets/images/avatar1.jpg'),
               radius: 16,
             ),
             const SizedBox(width: 8),
